@@ -1,0 +1,22 @@
+{
+  "code": "H2077",
+  "severity": "hint",
+  "category": "compiler",
+  "summary": "Value assigned to '%s' never used",
+  "explanation": "The compiler detected that a value was written to the named variable but the variable is never read afterwards in the same scope. The assignment is dead code.",
+  "common_causes": [
+    "Defensive default assignment that's always overwritten before being read",
+    "Stale code from a refactor that no longer needs the value",
+    "Mid-function assignment overwritten by every branch downstream"
+  ],
+  "fix_examples": [
+    {
+      "before": "function Compute: Integer;\nvar v: Integer;\nbegin\n  v := 0;\n  v := 42;  // H2077: value 0 never used\n  Result := v;\nend;",
+      "after": "function Compute: Integer;\nvar v: Integer;\nbegin\n  v := 42;\n  Result := v;\nend;",
+      "note": "Remove the dead assignment. If you intended the default for control flow that doesn't reach the second assignment, change the structure instead."
+    }
+  ],
+  "delphi_versions": ["XE+"],
+  "see_also": ["H2164"],
+  "docs_url": "https://docwiki.embarcadero.com/RADStudio/en/H2077"
+}

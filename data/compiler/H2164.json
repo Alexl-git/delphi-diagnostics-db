@@ -1,0 +1,22 @@
+{
+  "code": "H2164",
+  "severity": "hint",
+  "category": "compiler",
+  "summary": "Variable '%s' is declared but never used in '%s'",
+  "explanation": "The named local variable is declared in a procedure/function scope but never referenced — neither read nor written. This is dead declaration.",
+  "common_causes": [
+    "Leftover declaration after the code that used the variable was deleted",
+    "Variable declared 'just in case' but the planned use was never written",
+    "Refactor extracted code into another routine but didn't remove the now-unused locals"
+  ],
+  "fix_examples": [
+    {
+      "before": "procedure Doit;\nvar i, j: Integer;\nbegin\n  for i := 1 to 10 do Writeln(i);\nend;",
+      "after": "procedure Doit;\nvar i: Integer;\nbegin\n  for i := 1 to 10 do Writeln(i);\nend;",
+      "note": "Remove the unused variable from the var block."
+    }
+  ],
+  "delphi_versions": ["XE+"],
+  "see_also": ["H2077"],
+  "docs_url": "https://docwiki.embarcadero.com/RADStudio/en/H2164"
+}

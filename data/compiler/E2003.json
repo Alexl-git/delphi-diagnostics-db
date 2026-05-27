@@ -1,0 +1,29 @@
+{
+  "code": "E2003",
+  "severity": "error",
+  "category": "compiler",
+  "summary": "Undeclared identifier '%s'",
+  "explanation": "The compiler encountered a name in an expression or declaration that has not been declared as a type, variable, function, procedure, unit, or any other identifier visible in the current scope.",
+  "common_causes": [
+    "Typo in the identifier name (Delphi identifiers are case-insensitive but the symbol must exist)",
+    "Missing entry in the uses clause for the unit that declares the identifier",
+    "Identifier declared in the implementation section of a different unit (private to that unit)",
+    "Class-member access from outside its visibility scope",
+    "Identifier declared inside a different `with` block scope no longer active here"
+  ],
+  "fix_examples": [
+    {
+      "before": "procedure Test;\nbegin\n  Writeln(MyValue);\nend;",
+      "after": "procedure Test;\nvar\n  MyValue: Integer;\nbegin\n  MyValue := 42;\n  Writeln(MyValue);\nend;",
+      "note": "Declare the variable in a var block before using it."
+    },
+    {
+      "before": "// in MyForm.pas\nprocedure ShowIt;\nbegin\n  Application.MessageBox('hi', 'caption', 0);\nend;",
+      "after": "uses Vcl.Forms;\n\nprocedure ShowIt;\nbegin\n  Application.MessageBox('hi', 'caption', 0);\nend;",
+      "note": "Add the unit that declares the identifier (Vcl.Forms declares Application) to the uses clause."
+    }
+  ],
+  "delphi_versions": ["7.0+"],
+  "see_also": ["F2613", "E2010"],
+  "docs_url": "https://docwiki.embarcadero.com/RADStudio/en/E2003"
+}

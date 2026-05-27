@@ -1,0 +1,28 @@
+{
+  "code": "W1036",
+  "severity": "warning",
+  "category": "compiler",
+  "summary": "Variable '%s' might not have been initialized",
+  "explanation": "The compiler's data-flow analysis cannot prove the variable is assigned a value on every code path before its first read. Reading an uninitialized local variable produces undefined behaviour for most types.",
+  "common_causes": [
+    "Assignment only inside one branch of an if/case where the other branch doesn't assign",
+    "Returning a Result that's only set in some branches of a function",
+    "Out-parameter not assigned in every code path",
+    "Variable used before being assigned in a try/except, where the assignment is inside the try and the except path reads it"
+  ],
+  "fix_examples": [
+    {
+      "before": "function Pick(b: Boolean): Integer;\nvar v: Integer;\nbegin\n  if b then v := 1;\n  Result := v;  // W1036\nend;",
+      "after": "function Pick(b: Boolean): Integer;\nvar v: Integer;\nbegin\n  v := 0;\n  if b then v := 1;\n  Result := v;\nend;",
+      "note": "Assign a default before the conditional. Alternative: assign in BOTH branches of the if."
+    },
+    {
+      "before": "function FindIt(out r: TRect): Boolean;\nbegin\n  Result := False;\n  // r never assigned when Result is False\nend;",
+      "after": "function FindIt(out r: TRect): Boolean;\nbegin\n  r := Rect(0, 0, 0, 0);\n  Result := False;\nend;",
+      "note": "Out parameters should be assigned on every code path including the failure path."
+    }
+  ],
+  "delphi_versions": ["XE+"],
+  "see_also": ["W1035"],
+  "docs_url": "https://docwiki.embarcadero.com/RADStudio/en/W1036"
+}

@@ -1,0 +1,22 @@
+{
+  "code": "W1058",
+  "severity": "warning",
+  "category": "compiler",
+  "summary": "Implicit string cast with potential data loss from '%s' to '%s'",
+  "explanation": "The compiler is converting between string types of different element width (AnsiString → string, or string → AnsiString, etc.) and the source contains characters that the destination encoding may not represent. The cast happens silently; the warning flags the risk.",
+  "common_causes": [
+    "Mixing AnsiString and UnicodeString variables in Unicode Delphi (D2009+)",
+    "Reading legacy code that assumed string = AnsiString",
+    "Passing a string to a Windows API function that takes a PAnsiChar"
+  ],
+  "fix_examples": [
+    {
+      "before": "var a: AnsiString;\n    s: string;\nbegin\n  a := s;  // W1058\nend;",
+      "after": "var a: AnsiString;\n    s: string;\nbegin\n  a := AnsiString(s);  // explicit, intent clear\nend;",
+      "note": "Make the conversion explicit. Choose UTF8Encode(s) instead if you need a byte string that round-trips Unicode."
+    }
+  ],
+  "delphi_versions": ["2009+"],
+  "see_also": ["W1057", "W1059"],
+  "docs_url": "https://docwiki.embarcadero.com/RADStudio/en/W1058"
+}

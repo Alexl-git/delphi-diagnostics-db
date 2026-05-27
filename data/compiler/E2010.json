@@ -1,0 +1,29 @@
+{
+  "code": "E2010",
+  "severity": "error",
+  "category": "compiler",
+  "summary": "Incompatible types: '%s' and '%s'",
+  "explanation": "The compiler cannot implicitly convert between the two types involved in the expression or assignment. Delphi is strongly typed — values of incompatible types must be explicitly converted.",
+  "common_causes": [
+    "Assigning a string to a numeric variable (or vice versa) without an explicit conversion",
+    "Passing a parameter of the wrong type to a function",
+    "Comparing values of unrelated types with = or <>",
+    "Mixing string types (string vs AnsiString vs WideString vs UnicodeString in older code)",
+    "Generic instantiation with the wrong constraint"
+  ],
+  "fix_examples": [
+    {
+      "before": "var s: string;\n    n: Integer;\nbegin\n  n := s;  // E2010: Incompatible types: 'Integer' and 'string'\nend;",
+      "after": "var s: string;\n    n: Integer;\nbegin\n  n := StrToInt(s);\nend;",
+      "note": "Use StrToInt for string-to-Integer (or StrToIntDef for a default on failure)."
+    },
+    {
+      "before": "var dt: TDateTime;\n    s: string;\nbegin\n  s := dt;\nend;",
+      "after": "var dt: TDateTime;\n    s: string;\nbegin\n  s := DateTimeToStr(dt);\nend;",
+      "note": "Use DateTimeToStr or FormatDateTime for explicit conversion."
+    }
+  ],
+  "delphi_versions": ["7.0+"],
+  "see_also": ["E2003", "W1009"],
+  "docs_url": "https://docwiki.embarcadero.com/RADStudio/en/E2010"
+}

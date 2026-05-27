@@ -1,0 +1,24 @@
+{
+  "code": "F2613",
+  "severity": "fatal",
+  "category": "compiler",
+  "summary": "Unit '%s' not found",
+  "explanation": "The compiler could not locate the named unit on disk while resolving a `uses` clause. The unit's source file (.pas), interface (.dcu), or package must be reachable via the unit search path.",
+  "common_causes": [
+    "Unit name typo in the uses clause",
+    "Unit's folder missing from the project's DCC_UnitSearchPath",
+    "Unit's folder missing from the global Library / Browsing path in Tools > Options",
+    "Wrong target platform — the unit's .dcu was built for Win32 but the project is set to Win64 (or vice versa)",
+    "Package dependency missing from DCC_UsePackage"
+  ],
+  "fix_examples": [
+    {
+      "before": "uses MyMissingUnit;",
+      "after": "uses MyMissingUnit;\n\n// And add the folder containing MyMissingUnit.pas to the project's\n// Search Path (Project > Options > Delphi Compiler > Search Path)",
+      "note": "Or move the unit's source under the project root, or add its folder to the IDE-wide Library Path."
+    }
+  ],
+  "delphi_versions": ["7.0+"],
+  "see_also": ["E2003"],
+  "docs_url": "https://docwiki.embarcadero.com/RADStudio/en/F2613"
+}
